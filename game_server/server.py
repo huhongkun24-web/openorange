@@ -133,10 +133,10 @@ def _run_ms_mode():
     """正式联调：33100 微服务 + 33101 游戏网关。"""
     db.init()
     os.makedirs(CAPTURE_DIR, exist_ok=True)
-    ms_srv = _listen("0.0.0.0", MS_PORT)
-    gate_srv = _listen("0.0.0.0", GATE_PORT)
-    _log.info(f'[ms] ms service  listening on 0.0.0.0:{MS_PORT}')
-    _log.info(f'[ms] gate listening on 0.0.0.0:{GATE_PORT}')
+    ms_srv = _listen(HOST, MS_PORT)
+    gate_srv = _listen(HOST, GATE_PORT)
+    _log.info(f'[ms] ms service  listening on {HOST}:{MS_PORT}')
+    _log.info(f'[ms] gate listening on {HOST}:{GATE_PORT}')
     _log.info(f"[ms] captures -> {CAPTURE_DIR}")
 
     threading.Thread(target=_accept_loop, args=(gate_srv, handle_gate),

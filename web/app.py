@@ -2,7 +2,7 @@
 """web.app —— OpenOrange 账号门户
 
 独立启动:  python -m web.app
-监听:      0.0.0.0:8399
+监听:      127.0.0.1:8399（可用 OO_WEB_HOST 覆盖）
 
 一个账号，网页与启动器共用：
   1. 注册      账号名 + 密码（账号名 4~20 位字母/数字/下划线）
@@ -27,7 +27,10 @@ from shared.log_tee import get_logger  # noqa: E402
 
 _log = get_logger(__name__)
 
-HOST = "0.0.0.0"
+# 账号门户含注册、登录与密码修改接口，默认只允许本机访问。
+# 需要让局域网客户端访问时，可设置 OO_WEB_HOST=0.0.0.0；
+# 公网部署应放在带 HTTPS 的反向代理之后。
+HOST = os.environ.get("OO_WEB_HOST") or "127.0.0.1"
 PORT = 8399
 
 # ---------------------------------------------------------------- 服务器名
@@ -603,7 +606,7 @@ def main():
     """命令行启动。
 
     用法:
-        python -m web.app                       # 默认 0.0.0.0:8399
+        python -m web.app                       # 默认 127.0.0.1:8399
         python -m web.app --port 9000           # 指定端口
         python -m web.app --port 8399 --host 127.0.0.1
     """

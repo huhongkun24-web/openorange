@@ -71,7 +71,9 @@ BDD_DIR = (os.environ.get("OO_BDD_DIR")
            or os.path.normpath(os.path.join(ROOT_DIR, "..", "archive", "game_data", "BDD")))
 
 # ---------------------------------------------------------------- 网络
-HOST = "0.0.0.0"
+# Local single-player play should not expose the game ports to the network.
+# Set OO_GAME_HOST=0.0.0.0 explicitly when LAN access is intended.
+HOST = os.environ.get("OO_GAME_HOST") or "127.0.0.1"
 
 # 微服务网关（客户端 serverlist 里的 clientGate 指向它）
 MS_PORT = 33100
